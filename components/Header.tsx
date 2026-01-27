@@ -5,7 +5,6 @@ interface HeaderProps {
   currentView: ViewState;
   setView: (view: ViewState) => void;
   onUploadClick: () => void;
-  onCreateClick: () => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
 }

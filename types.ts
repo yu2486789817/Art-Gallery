@@ -1,3 +1,4 @@
+
 export enum MediaType {
   IMAGE = 'IMAGE',
   VIDEO = 'VIDEO'
@@ -41,10 +42,3 @@ export interface ArtItem {
 }
 
 export type ViewState = 'FEED' | 'DETAIL' | 'UPLOAD';
-
-export interface GeminiAnalysisResult {
-  title: string;
-  tags: string[];
-  description: string;
-  style: string;
-}

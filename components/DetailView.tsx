@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArtItem, MediaType } from '../types';
-import { generateArtPrompt } from '../services/geminiService';
 
 interface DetailViewProps {
   item: ArtItem;
@@ -9,16 +8,6 @@ interface DetailViewProps {
 }
 
 export const DetailView: React.FC<DetailViewProps> = ({ item, onClose, onToggleFavorite }) => {
-  const [isRemixing, setIsRemixing] = useState(false);
-  const [remixedPrompt, setRemixedPrompt] = useState<string | null>(null);
-
-  const handleRemix = async () => {
-    setIsRemixing(true);
-    const newPrompt = await generateArtPrompt(item.prompt);
-    setRemixedPrompt(newPrompt);
-    setIsRemixing(false);
-  };
-
   const handleDownload = async () => {
     try {
       const response = await fetch(item.url);
@@ -175,28 +164,6 @@ export const DetailView: React.FC<DetailViewProps> = ({ item, onClose, onToggleF
                      </div>
                 </div>
             </div>
-
-            {/* Actions */}
-            <div className="space-y-4 pt-2">
-                <button 
-                  onClick={handleRemix}
-                  disabled={isRemixing}
-                  className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 disabled:opacity-50 text-white rounded-lg h-10 font-medium transition-all"
-                >
-                    <span className={`material-symbols-outlined text-[20px] ${isRemixing ? 'animate-spin' : ''}`}>
-                        {isRemixing ? 'autorenew' : 'brush'}
-                    </span>
-                    {isRemixing ? 'Generating Prompt...' : 'Remix Prompt with Gemini'}
-                </button>
-                {remixedPrompt && (
-                    <div className="p-3 bg-purple-50 dark:bg-primary/10 border border-primary/20 rounded-lg animate-in fade-in slide-in-from-top-2">
-                        <p className="text-xs font-bold text-primary mb-1">Gemini Suggestion:</p>
-                        <p className="text-sm text-slate-700 dark:text-gray-200 italic">{remixedPrompt}</p>
-                        <button className="mt-2 text-xs text-primary underline" onClick={() => navigator.clipboard.writeText(remixedPrompt)}>Copy</button>
-                    </div>
-                )}
-            </div>
-
           </div>
         </aside>
       </main>
