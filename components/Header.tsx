@@ -14,7 +14,6 @@ export const Header: React.FC<HeaderProps> = ({
   currentView, 
   setView, 
   onUploadClick, 
-  onCreateClick,
   searchQuery,
   setSearchQuery
 }) => {
@@ -41,9 +40,6 @@ export const Header: React.FC<HeaderProps> = ({
               <button className="text-sm font-medium text-slate-500 dark:text-text-secondary hover:text-slate-900 dark:hover:text-white transition-colors">
                 Collections
               </button>
-              <button className="text-sm font-medium text-slate-500 dark:text-text-secondary hover:text-slate-900 dark:hover:text-white transition-colors">
-                Creators
-              </button>
             </nav>
           </div>
 
@@ -65,28 +61,13 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Right Actions */}
           <div className="flex items-center gap-3 shrink-0">
-             <button
-              onClick={onCreateClick}
-              className="hidden sm:flex h-9 items-center justify-center gap-2 rounded-full border border-primary/50 text-primary dark:text-white px-4 text-sm font-medium hover:bg-primary/10 transition-all"
-            >
-              <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
-              <span>Create</span>
-            </button>
             <button
               onClick={onUploadClick}
-              className="hidden sm:flex h-9 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-white shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all"
+              className="flex h-9 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-white shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all"
             >
               <span className="material-symbols-outlined text-[18px]">add</span>
               <span>Upload</span>
             </button>
-            <button className="relative flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 dark:bg-surface-dark text-slate-600 dark:text-white hover:bg-slate-300 dark:hover:bg-surface-dark-lighter transition-colors">
-              <span className="material-symbols-outlined text-[20px]">notifications</span>
-              <span className="absolute top-2 right-2.5 h-1.5 w-1.5 rounded-full bg-red-500"></span>
-            </button>
-            <div
-              className="h-9 w-9 rounded-full bg-slate-300 bg-cover bg-center ring-2 ring-transparent hover:ring-primary/50 cursor-pointer transition-all"
-              style={{ backgroundImage: "url('https://api.dicebear.com/7.x/avataaars/svg?seed=Felix')" }}
-            ></div>
           </div>
         </div>
       </div>
