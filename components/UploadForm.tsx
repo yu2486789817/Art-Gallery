@@ -109,7 +109,7 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onCancel, onSave }) => {
                     value={collectionTitle}
                     onChange={(e) => setCollectionTitle(e.target.value)}
                     placeholder="Collection Title (Required)"
-                    className="w-full rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-4 py-2.5 text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                    className="w-full rounded-lg border border-gray-300 dark:border-border-dark bg-white dark:bg-surface-dark px-4 py-2.5 text-slate-900 dark:text-white focus:border-primary focus:ring-1 focus:ring-primary outline-hidden"
                 />
             </div>
             <div className="flex items-center gap-2">
@@ -159,11 +159,11 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onCancel, onSave }) => {
              <div className="flex-1 overflow-y-auto pr-2">
                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-20">
                     {items.map((item) => (
-                        <div key={item.id} className="group relative bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-border-dark overflow-hidden flex flex-col shadow-sm">
+                        <div key={item.id} className="group relative bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-border-dark overflow-hidden flex flex-col shadow-xs">
                             {/* Remove Button */}
                             <button 
                                 onClick={() => removeItem(item.id)}
-                                className="absolute top-2 right-2 z-10 size-6 bg-black/50 hover:bg-red-500 text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                                className="absolute top-2 right-2 z-10 size-6 bg-black/50 hover:bg-red-500 text-white rounded-full flex items-center justify-center backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity"
                             >
                                 <span className="material-symbols-outlined text-[14px]">close</span>
                             </button>
@@ -172,7 +172,7 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onCancel, onSave }) => {
                             <div className="aspect-[2/3] relative bg-[#0f0c14]">
                                 <img src={item.previewUrl} alt="Preview" className="w-full h-full object-contain" />
                                 {item.status === 'processing' && (
-                                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center flex-col gap-2">
+                                    <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center flex-col gap-2">
                                         <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
                                         <span className="text-xs text-white font-medium">Tagging...</span>
                                     </div>

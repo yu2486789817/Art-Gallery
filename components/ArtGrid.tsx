@@ -48,7 +48,7 @@ export const ArtGrid: React.FC<ArtGridProps> = ({
                     onClick={() => onFilterChange(type)}
                     className={`flex h-full items-center justify-center rounded-md px-4 text-sm font-medium transition-colors ${
                         activeFilter === type 
-                        ? 'bg-white dark:bg-background-dark shadow-sm text-primary' 
+                        ? 'bg-white dark:bg-background-dark shadow-xs text-primary' 
                         : 'text-slate-500 dark:text-text-secondary hover:text-slate-900 dark:hover:text-white'
                     }`}
                 >
@@ -101,7 +101,7 @@ export const ArtGrid: React.FC<ArtGridProps> = ({
                 {/* Play Button Overlay for Video */}
                 {item.type === MediaType.VIDEO && (
                     <div className="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none">
-                        <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center ring-1 ring-white/50 group-hover:scale-110 transition-transform duration-300">
+                        <div className="w-12 h-12 bg-white/20 backdrop-blur-xs rounded-full flex items-center justify-center ring-1 ring-white/50 group-hover:scale-110 transition-transform duration-300">
                         <span className="material-symbols-outlined text-white text-3xl">play_arrow</span>
                         </div>
                     </div>
@@ -123,7 +123,7 @@ export const ArtGrid: React.FC<ArtGridProps> = ({
                     </button>
                     </div>
                     <div className="flex items-center gap-2 mb-3">
-                    <span className="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[10px] font-medium text-white uppercase tracking-wider">{item.generationData.model}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[10px] font-medium text-white uppercase tracking-wider">{item.generationData.model}</span>
                     <span className="text-xs text-gray-300">{item.width}x{item.height}</span>
                     </div>
                 </div>

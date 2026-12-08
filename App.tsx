@@ -1,1 +1,0 @@
-// Migrated to app/page.tsx for Next.js
