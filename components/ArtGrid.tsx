@@ -7,14 +7,16 @@ interface ArtGridProps {
   onToggleFavorite: (id: string) => void;
   activeFilter: string;
   onFilterChange: (filter: string) => void;
+  onClearFilters: () => void;
 }
 
-export const ArtGrid: React.FC<ArtGridProps> = ({ 
-  items, 
-  onItemClick, 
+export const ArtGrid: React.FC<ArtGridProps> = ({
+  items,
+  onItemClick,
   onToggleFavorite,
   activeFilter,
-  onFilterChange 
+  onFilterChange,
+  onClearFilters
 }) => {
   // Normalized tags to match data more closely
   const filterTags = ['Favorites', 'Character', 'Landscape', 'Abstract', 'Sci-Fi', 'Nature', 'Anime'];
@@ -131,14 +133,14 @@ export const ArtGrid: React.FC<ArtGridProps> = ({
             </div>
             ))
         ) : (
-            <div className="col-span-full py-20 flex flex-col items-center justify-center text-center animate-appear-bounce">
+            <div className="[column-span:all] py-20 flex flex-col items-center justify-center text-center animate-appear-bounce">
                 <span className="material-symbols-outlined text-6xl text-slate-300 dark:text-surface-dark-lighter mb-4">image_not_supported</span>
                 <h3 className="text-xl font-bold text-slate-700 dark:text-white mb-2">No artworks found</h3>
                 <p className="text-slate-500 dark:text-text-secondary max-w-md">
                     Try adjusting your filters or search terms to find what you're looking for.
                 </p>
                 <button 
-                    onClick={() => onFilterChange('All')}
+                    onClick={onClearFilters}
                     className="mt-6 px-6 py-2 bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-white rounded-lg font-medium hover:bg-slate-300 dark:hover:bg-surface-dark-lighter transition-colors"
                 >
                     Clear Filters

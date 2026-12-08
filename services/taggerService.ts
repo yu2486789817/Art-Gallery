@@ -61,11 +61,18 @@ export const initTagger = async () => {
  * Currently returns MOCK data for the 'wd-vit-large-tagger-v3' style tags.
  */
 export const predictTags = async (file: File): Promise<string[]> => {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
         // Create an image element to load the file
         const img = new Image();
         const url = URL.createObjectURL(file);
-        
+
+        // Files the browser cannot decode (not an image, HEIC, corrupt...) only fire `error`.
+        // Without this handler the promise never settles and the whole upload queue stalls.
+        img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error(`Could not decode "${file.name}" as an image`));
+        };
+
         img.onload = async () => {
             try {
                 // Real Implementation Flow:

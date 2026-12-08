@@ -38,6 +38,11 @@ export default function Home() {
     setView('FEED');
   };
 
+  const clearFilters = () => {
+    setActiveFilter('All');
+    setSearchQuery('');
+  };
+
   const toggleFavorite = (id: string) => {
     setArtItems(prev => prev.map(item => 
       item.id === id ? { ...item, isFavorite: !item.isFavorite } : item
@@ -93,6 +98,7 @@ export default function Home() {
             onToggleFavorite={toggleFavorite}
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
+            onClearFilters={clearFilters}
           />
         )}
 

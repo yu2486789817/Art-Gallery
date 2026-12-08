@@ -170,11 +170,20 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onCancel, onSave }) => {
 
                             {/* Image Preview */}
                             <div className="aspect-[2/3] relative bg-[#0f0c14]">
-                                <img src={item.previewUrl} alt="Preview" className="w-full h-full object-contain" />
+                                {item.status !== 'error' && (
+                                    <img src={item.previewUrl} alt="Preview" className="w-full h-full object-contain" />
+                                )}
                                 {item.status === 'processing' && (
                                     <div className="absolute inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center flex-col gap-2">
                                         <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
                                         <span className="text-xs text-white font-medium">Tagging...</span>
+                                    </div>
+                                )}
+                                {item.status === 'error' && (
+                                    <div className="absolute inset-0 bg-black/70 flex items-center justify-center flex-col gap-2 p-4 text-center">
+                                        <span className="material-symbols-outlined text-3xl text-red-400">broken_image</span>
+                                        <span className="text-xs text-white font-medium">Not a readable image</span>
+                                        <span className="text-[10px] text-slate-400 font-mono break-all">{item.file.name}</span>
                                     </div>
                                 )}
                             </div>
@@ -202,6 +211,8 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onCancel, onSave }) => {
                                                     {tag}
                                                 </span>
                                             ))
+                                        ) : item.status === 'error' ? (
+                                            <span className="text-xs text-red-400 italic">Could not be tagged</span>
                                         ) : (
                                             <span className="text-xs text-slate-400 italic">Waiting for tagger...</span>
                                         )}

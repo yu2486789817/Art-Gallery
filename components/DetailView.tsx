@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArtItem, MediaType } from '../types';
 
 interface DetailViewProps {
@@ -7,7 +7,37 @@ interface DetailViewProps {
   onToggleFavorite: (id: string) => void;
 }
 
+const copyText = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // navigator.clipboard is undefined outside secure contexts (e.g. the dev server opened
+    // over plain http from another device), so fall back to the legacy copy command.
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    if (!copied) throw new Error('Copy to clipboard failed');
+  }
+};
+
 export const DetailView: React.FC<DetailViewProps> = ({ item, onClose, onToggleFavorite }) => {
+  const [promptCopied, setPromptCopied] = useState(false);
+
+  const handleCopyPrompt = async () => {
+    try {
+      await copyText(item.prompt);
+      setPromptCopied(true);
+      setTimeout(() => setPromptCopied(false), 1500);
+    } catch (e) {
+      console.warn("Copy failed", e);
+    }
+  };
+
   const handleDownload = async () => {
     try {
       const response = await fetch(item.url);
@@ -124,8 +154,13 @@ export const DetailView: React.FC<DetailViewProps> = ({ item, onClose, onToggleF
                     <p className="text-slate-600 dark:text-gray-300 text-sm leading-relaxed font-mono whitespace-pre-wrap">
                         {item.prompt}
                     </p>
-                    <button className="absolute top-2 right-2 p-1.5 bg-primary text-white rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-                        <span className="material-symbols-outlined text-[16px]">content_copy</span>
+                    <button
+                        onClick={handleCopyPrompt}
+                        title="Copy prompt"
+                        aria-label="Copy prompt"
+                        className="absolute top-2 right-2 p-1.5 bg-primary text-white rounded opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity shadow-lg"
+                    >
+                        <span className="material-symbols-outlined text-[16px]">{promptCopied ? 'check' : 'content_copy'}</span>
                     </button>
                 </div>
             </div>
